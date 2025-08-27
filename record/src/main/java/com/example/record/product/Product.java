@@ -6,7 +6,6 @@ import java.time.LocalDate;
 
 @Getter
 public class Product {
-
     private final Integer id;
     private final String name;
     private final Long price;

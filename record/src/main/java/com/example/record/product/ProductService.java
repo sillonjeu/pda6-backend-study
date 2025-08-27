@@ -11,15 +11,20 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
-    public String getProduct(int productId) {
+    public Record getProduct(int productId) {
         return productRepository.getProduct(productId);
     }
 
-    public List<String> getProducts() {
+    public List<Record> getProducts() {
         return productRepository.getProducts();
     }
 
-    public String saveProduct(String productName) {
-        return productRepository.saveProduct(productName);
+//    public String saveProduct(String productName) {
+//        return productRepository.saveProduct(productName);
+//    }
+
+    public Record saveProduct(Record record) {
+        return productRepository.saveProduct(record);
     }
+
 }

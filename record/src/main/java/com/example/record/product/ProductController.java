@@ -14,19 +14,25 @@ public class ProductController {
     }
 
     @GetMapping("/product/{id}")
-    public String getProduct(@PathVariable("id") int productId) {
+    public Record getProduct(@PathVariable("id") int productId) {
         return productService.getProduct(productId);
     }
 
     // 전체 상품 조회
     @GetMapping("/products")
-    public List<String> getProducts() {
+    public List<Record> getProducts() {
         return productService.getProducts();
     }
 
     // 개별 상품 조회
+//    @PostMapping("/products")
+//    public String registerProduct(@RequestParam("name") String productName) {
+//        return productService.saveProduct(productName);
+//    }
+
     @PostMapping("/products")
-    public String registerProduct(@RequestParam("name") String productName) {
-        return productService.saveProduct(productName);
+    public Record registerProduct(@RequestBody Record record) {
+        // System.out.println(record.toString());
+        return productService.saveProduct(record);
     }
 }
