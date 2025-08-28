@@ -1,9 +1,8 @@
-package com.example.record;
-
-import org.springframework.stereotype.Component;
-
+package com.example.record.product;
+import lombok.Getter;
 import java.time.LocalDate;
 
+@Getter
 public class Record {
     private int id;
     private String title;

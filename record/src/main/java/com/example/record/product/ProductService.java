@@ -2,6 +2,7 @@ package com.example.record.product;
 
 import java.util.List;
 import java.util.Map;
+import com.example.record.product.Record;
 
 // @Service
 public class ProductService {
