@@ -1,7 +1,8 @@
 package com.example.record.product;
+import com.example.record.utils.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import com.example.record.product.Record;
+import com.example.record.Record;
 
 import java.util.List;
 
@@ -14,26 +15,28 @@ public class ProductController {
         this.productService = productService;
     }
 
-    @GetMapping("/product/{id}")
-    public Record getProduct(@PathVariable("id") int productId) {
-        return productService.getProduct(productId);
+    @GetMapping("/products/{id}")
+    public ApiResponse<Record> getProduct(@PathVariable("id") int id) {
+        Record record = productService.getProduct(id);
+
+//        if (record == null) {
+//            return ApiResponse<Record>
+//        }
+        return new ApiResponse<Record>(true, record, null);
     }
 
-    // 전체 상품 조회
-    @GetMapping("/products")
+    @GetMapping("/products/all")
     public List<Record> getProducts() {
         return productService.getProducts();
     }
 
-    // 개별 상품 조회
-//    @PostMapping("/products")
-//    public String registerProduct(@RequestParam("name") String productName) {
-//        return productService.saveProduct(productName);
-//    }
-
     @PostMapping("/products")
-    public Record registerProduct(@RequestBody Record record) {
-        // System.out.println(record.toString());
-        return productService.saveProduct(record);
+    public Record registerProduct(@RequestBody RecordRegisterDto recordRegisterDto) { // @RequestParam("name") String productName) {
+        return productService.saveProduct(recordRegisterDto);
+    }
+
+    @GetMapping("/products")
+    public PageResponseDto getPageProduct(@RequestParam("pageNum") int pageNum, @RequestParam("offset") int offset) {
+        return productService.getPageProduct(pageNum, offset);
     }
 }
