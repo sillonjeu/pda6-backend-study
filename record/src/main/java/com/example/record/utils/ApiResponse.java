@@ -26,4 +26,8 @@ public class ApiResponse<A> {
     public static <T> ApiResponse<T> success(T data){
         return new ApiResponse<>(true, data, null);
     }
+
+    public static <T> ApiResponse<T> fail(String errorMessage) {
+        return new ApiResponse<>(false, null, errorMessage);
+    }
 }

@@ -1,10 +1,12 @@
 package com.example.record.product;
 import com.example.record.utils.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import com.example.record.Record;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @RestController
 public class ProductController {
@@ -18,11 +20,15 @@ public class ProductController {
     @GetMapping("/products/{id}")
     public ApiResponse<Record> getProduct(@PathVariable("id") int id) {
         Record record = productService.getProduct(id);
+        if (record == null)
+            throw new NoSuchProductException("개별 조회 실패");
+        return ApiResponse.success(record);
+    }
 
-//        if (record == null) {
-//            return ApiResponse<Record>
-//        }
-        return new ApiResponse<Record>(true, record, null);
+    @ExceptionHandler(NoSuchProductException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ApiResponse<Record> handleNoSuchProductException(NoSuchProductException e) {
+        return ApiResponse.fail(e.getMessage());
     }
 
     @GetMapping("/products/all")
